@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -217,6 +220,38 @@
         .case-card { background: var(--light-color); padding: 25px; border-left: 5px solid var(--primary-color); border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .case-card h4 { margin-top: 0; font-size: 1.2em; color: var(--dark-color); }
         .case-card p { color: #555; margin-bottom: 0; }
+
+        /* --- 最新专业观点与每周专利观察动态板块 --- */
+        .latest-insights-section { padding: 76px 0; background: #f8fafc; border-top: 1px solid #e8eef5; }
+        .latest-insights-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
+        .latest-insights-header h2 { text-align: left; margin: 0 0 8px 0; font-size: 2em; }
+        .latest-insights-header p { margin: 0; color: #64748b; font-size: 1em; }
+        .latest-insights-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .latest-insights-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 6px; font-size: 0.92em; font-weight: 600; text-decoration: none; transition: all 0.2s ease; }
+        .latest-insights-link.primary { background: var(--primary-color); color: #fff; }
+        .latest-insights-link.primary:hover { background: #004494; }
+        .latest-insights-link.secondary { background: #fff; color: #8a6d1c; border: 1px solid rgba(186, 154, 62, 0.5); }
+        .latest-insights-link.secondary:hover { background: rgba(186, 154, 62, 0.1); }
+        .latest-insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+        .insight-preview-card { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; border: 1px solid #eef2f7; }
+        .insight-preview-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1); }
+        .insight-preview-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 0.84em; color: #888; }
+        .insight-preview-badge { display: inline-block; font-size: 0.88em; font-weight: 600; padding: 3px 9px; border-radius: 4px; }
+        .insight-preview-badge.weekly { background: rgba(186, 154, 62, 0.16); color: #8a6d1c; }
+        .insight-preview-badge.insight { background: rgba(0, 86, 179, 0.09); color: #0056b3; }
+        .insight-preview-card h3 { margin: 0 0 12px 0; font-size: 1.18em; line-height: 1.45; }
+        .insight-preview-card h3 a { text-decoration: none; color: var(--dark-color); }
+        .insight-preview-card h3 a:hover { color: var(--primary-color); }
+        .insight-preview-excerpt { color: #555; font-size: 0.94em; line-height: 1.7; margin: 0 0 18px 0; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .insight-preview-more { color: var(--primary-color); font-weight: 600; font-size: 0.92em; text-decoration: none; align-self: flex-start; }
+        .insight-preview-more:hover { text-decoration: underline; }
+        @media (max-width: 992px) {
+            .latest-insights-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .latest-insights-grid { grid-template-columns: 1fr; }
+            .latest-insights-header h2 { font-size: 1.6em; }
+        }
 
     
         /* --- Language Switcher Button --- */
@@ -463,6 +498,41 @@
     </div>
 </section>
 
+        <section class="latest-insights-section">
+            <div class="container">
+                <div class="latest-insights-header">
+                    <div>
+                        <h2>最新专业观点与每周专利观察</h2>
+                        <p>紧跟前沿专利实务、司法判例与每周行业资讯动态</p>
+                    </div>
+                    <div class="latest-insights-actions">
+                        <a href="insights.html?tab=weekly" class="latest-insights-link secondary">每周专利观察 →</a>
+                        <a href="insights.html" class="latest-insights-link primary">全部专业观点 →</a>
+                    </div>
+                </div>
+                <div class="latest-insights-grid">
+                    {% for post in site.posts limit:3 %}
+                    {% assign is_weekly = false %}
+                    {% if post.category == '每周专利观察' or post.categories contains '每周专利观察' or post.title contains '每周专利观察' or post.title contains '每周专利参考' %}
+                      {% assign is_weekly = true %}
+                    {% endif %}
+                    <article class="insight-preview-card">
+                        <div class="insight-preview-meta">
+                            {% if is_weekly %}
+                            <span class="insight-preview-badge weekly">每周专利观察</span>
+                            {% else %}
+                            <span class="insight-preview-badge insight">深度观点</span>
+                            {% endif %}
+                            <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+                        </div>
+                        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                        <p class="insight-preview-excerpt">{{ post.excerpt | strip_html | truncate: 110 }}</p>
+                        <a href="{{ post.url | relative_url }}" class="insight-preview-more">阅读全文 →</a>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
 
         <section id="contact" class="final-cta">
             <div class="container">

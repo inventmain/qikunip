@@ -6,13 +6,18 @@ layout: default
         <div class="post-container">
 
             <header class="post-header-simple">
+                {% assign is_weekly = false %}
+                {% if page.category == '每周专利观察' or page.categories contains '每周专利观察' or page.title contains '每周专利观察' or page.title contains '每周专利参考' %}
+                  {% assign is_weekly = true %}
+                {% endif %}
                 <p class="breadcrumbs">
-                    <a href="{{ '/' | relative_url }}">首页</a> &gt; <a href="{{ '/insights.html' | relative_url }}">专业观点</a>
+                    <a href="{{ '/' | relative_url }}">首页</a> &gt; <a href="{{ '/insights.html' | relative_url }}">专业观点</a> &gt; {% if is_weekly %}<a href="{{ '/insights.html?tab=weekly' | relative_url }}">每周专利观察</a>{% else %}<a href="{{ '/insights.html?tab=insight' | relative_url }}">深度观点</a>{% endif %}
                 </p>
     
                 <h1>{{ page.title }}</h1>
                 
                 <p class="post-meta-simple">
+                    <span style="display:inline-block;padding:2px 9px;border-radius:4px;font-size:0.88em;font-weight:600;margin-right:10px;{% if is_weekly %}background:rgba(186,154,62,0.16);color:#8a6d1c;{% else %}background:rgba(0,86,179,0.09);color:#0056b3;{% endif %}">{% if is_weekly %}每周专利观察{% else %}深度观点{% endif %}</span>
                     <span>发布于 {{ page.date | date: "%Y年%m月%d日" }}</span>
                     {% if page.author %}
                     <span style="margin-left: 15px;">作者: {{ page.author }}</span>

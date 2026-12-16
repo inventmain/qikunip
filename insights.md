@@ -16,13 +16,88 @@ title: 专业观点
     font-size: 2.8em;
 }
 .blog-section {
-    padding: 60px 0;
+    padding: 50px 0 70px;
+}
+.insights-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+}
+.insights-tab-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid #d5dde8;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.insights-tab-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+.insights-tab-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 86, 179, 0.22);
+}
+.insights-tab-count {
+    font-size: 0.82em;
+    opacity: 0.85;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+}
+.insights-tab-btn.active .insights-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+}
+.post-card-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.post-category-badge {
+    display: inline-block;
+    font-size: 0.78em;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.2px;
+}
+.badge-insight {
+    background: rgba(0, 86, 179, 0.09);
+    color: #0056b3;
+}
+.badge-weekly {
+    background: rgba(186, 154, 62, 0.16);
+    color: #8a6d1c;
+}
+.insights-empty-state {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    color: #64748b;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 .blog-grid {
     display: grid;
     /* Use repeat(auto-fit, ...) for a responsive grid with consistent width */
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 30px;
+    align-items: stretch;
 }
 .post-card {
     background: #fff;
@@ -31,24 +106,28 @@ title: 专业观点
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    /* Set a fixed height for all cards for consistency */
-    height: 400px;
+    padding: 0;
+    min-height: 320px;
+    height: auto;
 }
 .post-card-image {
-    height: 200px;
+    position: static;
+    width: 100%;
+    height: 185px;
     background-size: cover;
     background-position: center;
+    border-radius: 0;
 }
 .post-card-content {
-    padding: 25px;
+    padding: 24px;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
 }
 .post-meta {
     color: #888;
-    font-size: 0.9em;
-    margin-bottom: 10px;
+    font-size: 0.86em;
+    margin-bottom: 0;
 }
 .post-card h3 {
     margin-top: 0;
@@ -166,21 +245,101 @@ title: 专业观点
 
     <section class="blog-section">
         <div class="container">
-            <div class="blog-grid">
+            <div class="insights-tabs" role="tablist" aria-label="文章栏目筛选">
+                <button type="button" class="insights-tab-btn active" data-tab="all" role="tab" aria-selected="true">
+                    全部 <span class="insights-tab-count" id="count-all">0</span>
+                </button>
+                <button type="button" class="insights-tab-btn" data-tab="insight" role="tab" aria-selected="false">
+                    深度观点 <span class="insights-tab-count" id="count-insight">0</span>
+                </button>
+                <button type="button" class="insights-tab-btn" data-tab="weekly" role="tab" aria-selected="false">
+                    每周专利观察 <span class="insights-tab-count" id="count-weekly">0</span>
+                </button>
+            </div>
+
+            <div class="blog-grid" id="insights-grid">
                 {% for post in site.posts %}
-                <article class="post-card">
+                {% assign is_weekly = false %}
+                {% if post.category == '每周专利观察' or post.categories contains '每周专利观察' or post.title contains '每周专利观察' or post.title contains '每周专利参考' %}
+                  {% assign is_weekly = true %}
+                {% endif %}
+                <article class="post-card" data-category="{% if is_weekly %}weekly{% else %}insight{% endif %}">
                     {% if post.image %}
                     <div class="post-card-image" style="background-image: url('{{ post.image | relative_url }}');"></div>
                     {% endif %}
                     <div class="post-card-content">
+                        <div class="post-card-top-meta">
+                            {% if is_weekly %}
+                            <span class="post-category-badge badge-weekly">每周专利观察</span>
+                            {% else %}
+                            <span class="post-category-badge badge-insight">深度观点</span>
+                            {% endif %}
+                            <div class="post-meta">{{ post.date | date: "%Y年%m月%d日" }}</div>
+                        </div>
                         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-                        <div class="post-meta">{{ post.date | date: "%Y年%m月%d日" }}</div>
                         <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
-                        <a href="{{ post.url | relative_url }}" class="read-more-link">阅读更多</a>
+                        <a href="{{ post.url | relative_url }}" class="read-more-link">阅读更多 →</a>
                     </div>
                 </article>
                 {% endfor %}
             </div>
+
+            <div class="insights-empty-state" id="insights-empty">
+                该栏目内容持续更新中，敬请期待。
+            </div>
         </div>
     </section>
 </main>
+
+<script>
+(function() {
+    var tabs = document.querySelectorAll('.insights-tab-btn');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#insights-grid .post-card'));
+    var emptyEl = document.getElementById('insights-empty');
+    var countAll = cards.length;
+    var countWeekly = cards.filter(function(c) { return c.getAttribute('data-category') === 'weekly'; }).length;
+    var countInsight = countAll - countWeekly;
+
+    var elAll = document.getElementById('count-all');
+    var elInsight = document.getElementById('count-insight');
+    var elWeekly = document.getElementById('count-weekly');
+    if (elAll) elAll.textContent = countAll;
+    if (elInsight) elInsight.textContent = countInsight;
+    if (elWeekly) elWeekly.textContent = countWeekly;
+
+    function applyTab(tab) {
+        var visible = 0;
+        tabs.forEach(function(btn) {
+            var active = btn.getAttribute('data-tab') === tab;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach(function(card) {
+            var cat = card.getAttribute('data-category');
+            var show = (tab === 'all' || cat === tab);
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+        });
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    tabs.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var t = btn.getAttribute('data-tab');
+            applyTab(t);
+            if (window.history && window.history.replaceState) {
+                var url = t === 'all' ? window.location.pathname : (window.location.pathname + '?tab=' + t);
+                window.history.replaceState(null, '', url);
+            }
+        });
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var initTab = params.get('tab');
+    if (initTab === 'weekly' || initTab === 'insight') {
+        applyTab(initTab);
+    } else {
+        applyTab('all');
+    }
+})();
+</script>
