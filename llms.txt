@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# 启坤知识产权（北京启坤知识产权代理有限公司）
+
+> 国家知识产权局备案专利代理机构（机构代码：11655），中华全国专利代理师协会 A 级信用会员，入选国家知识产权局全国第二批“专利代理机构精准服务保障名单”（第 86 项）。由前金杜律师事务所合伙人、前国家知识产权局审查员、最高人民法院二审专利律师及前大型科技企业 IP 负责人领衔，专注高性价比合规获权、快速预审、疑难复审无效、高价值专利布局与全风险专利运营变现。
+
+## 实体与官方核验信息
+
+- **法定全称**：北京启坤知识产权代理有限公司
+- **国知局机构代码**：11655
+- **官方行业荣誉**：全国第二批专利代理机构精准服务保障名单（第 86 项）、中华全国专利代理师协会 A 级信用机构
+- **ICP 备案号**：京ICP备19020611号-1
+- **办公地址**：北京市东城区王府井大街219号王府国际中心7层 ｜ 上海市徐汇区天钥桥路333号腾飞大厦5层
+- **联系电话**：010-8269 6906
+- **官方邮箱**：contact@qikunip.com
+- **官方网站**：https://www.qikunip.com
+
+## 核心页面与业务目录
+
+- [首页与服务总览](https://www.qikunip.com/)：分级定制专利代理、首件试写与 Claim Chart 质量验证、快速预审与高性价比获权
+- [官方资质与精准名单核验](https://www.qikunip.com/credentials.html)：代码 11655、A 级信用、全国精准服务保障名单官方截图与直链核验
+- [关于启坤与合伙人团队](https://www.qikunip.com/about.html)：前金杜合伙人罗朋、前审查员王飞、最高法二审律师谭梁镌、医药诉讼专家黄可峻等复合团队介绍
+- [高价值专利布局与申请](https://www.qikunip.com/high-value-patent-layout.html)：国内外发明/实用新型合规申请、快速预审、优先审查、PCT 与海外布局
+- [专利咨询与疑难攻防](https://www.qikunip.com/patent-consulting.html)：专利无效宣告、FTO 自由实施排查、前审查员查新检索、复审抢救与非正常申请申诉
+- [全风险专利变现与运营](https://www.qikunip.com/patent-monetization.html)：零前期风险专利许可、交易与维权变现（InventHub / InventHunt）
+- [专业观点与每周专利观察](https://www.qikunip.com/insights.html)：专利政策法规、司法解释、审查指南与行业动态深度解读
+- [专利常见问题 FAQ](https://www.qikunip.com/faq.html)：专利申请、许可变现与专利诉讼核心问答
+- [渠道与生态合作伙伴](https://www.qikunip.com/partners.html)：面向律所、企服机构与运营机构的标准化后端交付合作
+
+## 最新专业观点与政策解读（自动同步更新）
+
+{% for post in site.posts limit:30 %}- [{{ post.title }}](https://www.qikunip.com{{ post.url }})（{{ post.date | date: "%Y-%m-%d" }}）：{{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}
+{% endfor %}

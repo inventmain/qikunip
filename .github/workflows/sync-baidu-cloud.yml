@@ -1,0 +1,51 @@
+name: Build Jekyll & Sync to Baidu Cloud
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: sync-baidu-cloud
+  cancel-in-progress: false
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Install Jekyll & plugins
+        run: |
+          gem install --no-document jekyll jekyll-feed jekyll-sitemap minima webrick
+
+      - name: Build static site (_site)
+        run: |
+          jekyll build --source . --destination _site
+          echo "=== Verify key SEO/GEO artifacts ==="
+          ls -la _site/index.html _site/insights.html _site/llms.txt _site/robots.txt _site/sitemap.xml
+          head -n 25 _site/llms.txt
+          head -n 20 _site/sitemap.xml
+
+      - name: Deploy compiled _site to Baidu Cloud
+        env:
+          SSH_KEY: ${{ secrets.BAIDU_CLOUD_SSH_KEY }}
+          CLOUD_HOST: ${{ secrets.BAIDU_CLOUD_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$CLOUD_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -avz --delete \
+            --exclude='.well-known' \
+            -e "ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=no" \
+            _site/ "root@${CLOUD_HOST}:/var/www/qikunip/"
+          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=no "root@${CLOUD_HOST}" \
+            "nginx -t && systemctl reload nginx && ls -la /var/www/qikunip/index.html /var/www/qikunip/insights.html /var/www/qikunip/llms.txt /var/www/qikunip/robots.txt /var/www/qikunip/sitemap.xml"

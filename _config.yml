@@ -1,15 +1,22 @@
 # Site settings
 # 这个部分是网站的基本信息
-title: 启坤专业观点
-description: 启坤专家团队的深度洞察与行业分析
-baseurl: "" # 如果你的网站放在子目录，需要在这里填写，例如 "/my-blog"
-url: "" # 你的网站域名，例如 "https://yourusername.github.io"
+title: 启坤知识产权
+description: 北京启坤知识产权代理有限公司（国知局代码11655，全国精准服务保障名单机构）官方专业观点、专利政策与司法解读、高性价比合规获权与专利运营服务。
+lang: zh-CN
+baseurl: ""
+url: "https://www.qikunip.com"
 
 # Build settings
-# 这个部分是 Jekyll 的构建设置
 markdown: kramdown
-theme: minima # 你可以换成其他主题，比如 "jekyll-theme-cayman"
+theme: minima
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+
+exclude:
+  - .DS_Store
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .github/
 
