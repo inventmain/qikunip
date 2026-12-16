@@ -32,12 +32,12 @@ layout: default
             {% if page.faqs and page.faqs.size > 0 %}
             <section class="post-faq" style="margin-top:36px;padding:22px 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
                 <h2 style="margin-top:0;font-size:1.35em;color:#0f3d6e;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">常见实务问答（FAQ）</h2>
-                {% for item in page.faqs %}
+                {% for item in page.faqs %}{% if item.q and item.a %}
                 <div style="margin:14px 0;">
                     <h3 style="margin:0 0 6px 0;font-size:1.05em;color:#111827;">Q：{{ item.q }}</h3>
                     <p style="margin:0;color:#475569;line-height:1.75;">A：{{ item.a }}</p>
                 </div>
-                {% endfor %}
+                {% endif %}{% endfor %}
             </section>
             {% endif %}
 
