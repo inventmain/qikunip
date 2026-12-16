@@ -31,5 +31,5 @@ permalink: /llms.txt
 
 ## 最新专业观点与政策解读（自动同步更新）
 
-{% for post in site.posts limit:30 %}- [{{ post.title }}](https://www.qikunip.com{{ post.url }})（{{ post.date | date: "%Y-%m-%d" }}）：{{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}
-{% endfor %}
+{% assign shown = 0 %}{% assign seen_titles = "|" %}{% for post in site.posts %}{% if post.category == '每周专利观察' or post.categories contains '每周专利观察' or post.title contains '每周专利参考' or post.title contains '不注册商标的坑' %}{% continue %}{% endif %}{% assign title_key = "|" | append: post.title | append: "|" %}{% if seen_titles contains title_key %}{% continue %}{% endif %}{% assign seen_titles = seen_titles | append: post.title | append: "|" %}{% assign shown = shown | plus: 1 %}- [{{ post.title }}](https://www.qikunip.com{{ post.url }})（{{ post.date | date: "%Y-%m-%d" }}）：{{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}
+{% if shown >= 30 %}{% break %}{% endif %}{% endfor %}

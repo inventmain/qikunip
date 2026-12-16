@@ -3,6 +3,10 @@
 
 User-agent: *
 Allow: /
+Disallow: /index-old-backup.html
+Disallow: /test.html
+Disallow: /xhs.html
+Disallow: /weekly-patent/
 
 User-agent: Baiduspider
 Allow: /

@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: sync-baidu-cloud
   cancel-in-progress: false
@@ -13,6 +16,8 @@ concurrency:
 jobs:
   build-and-sync:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,9 +27,10 @@ jobs:
         with:
           ruby-version: '3.2'
 
-      - name: Install Jekyll & plugins
+      - name: Install Jekyll (pinned to GitHub Pages 3.9.x line) & plugins
         run: |
-          gem install --no-document jekyll jekyll-feed jekyll-sitemap minima webrick
+          gem install --no-document jekyll -v '~> 3.9.5'
+          gem install --no-document jekyll-feed -v '~> 0.17' jekyll-sitemap -v '~> 1.4' minima -v '~> 2.5' webrick
 
       - name: Build static site (_site)
         run: |
@@ -32,20 +38,29 @@ jobs:
           echo "=== Verify key SEO/GEO artifacts ==="
           ls -la _site/index.html _site/insights.html _site/llms.txt _site/robots.txt _site/sitemap.xml
           head -n 25 _site/llms.txt
-          head -n 20 _site/sitemap.xml
 
       - name: Deploy compiled _site to Baidu Cloud
         env:
           SSH_KEY: ${{ secrets.BAIDU_CLOUD_SSH_KEY }}
           CLOUD_HOST: ${{ secrets.BAIDU_CLOUD_HOST }}
         run: |
+          set -euo pipefail
+          if [ -z "$SSH_KEY" ] || [ -z "$CLOUD_HOST" ]; then
+            echo "::error::Missing BAIDU_CLOUD_SSH_KEY or BAIDU_CLOUD_HOST secret"
+            exit 1
+          fi
           mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -H "$CLOUD_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          rsync -avz --delete \
+          ssh-keyscan -H "$CLOUD_HOST" > ~/.ssh/known_hosts 2>/dev/null
+          chmod 600 ~/.ssh/known_hosts
+          rsync -avz --delay-updates --delete-after \
             --exclude='.well-known' \
-            -e "ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=no" \
+            --exclude='baidu_verify_*.html' \
+            --exclude='MP_verify_*.txt' \
+            --exclude='google*.html' \
+            -e "ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
             _site/ "root@${CLOUD_HOST}:/var/www/qikunip/"
-          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=no "root@${CLOUD_HOST}" \
+          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts "root@${CLOUD_HOST}" \
             "nginx -t && systemctl reload nginx && ls -la /var/www/qikunip/index.html /var/www/qikunip/insights.html /var/www/qikunip/llms.txt /var/www/qikunip/robots.txt /var/www/qikunip/sitemap.xml"

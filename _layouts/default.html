@@ -14,7 +14,20 @@
     <meta property="og:description" content="{{ meta_desc | escape }}">
     <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
-    <meta property="og:image" content="https://www.qikunip.com{{ page.image | default: '/images/hero-background.jpg' }}">
+    {% assign raw_og_img = page.image | default: '/images/hero-background.jpg' %}
+    {% if raw_og_img contains '://' %}
+      {% assign og_image_url = raw_og_img %}
+    {% elsif raw_og_img contains '/' %}
+      {% assign first_ch = raw_og_img | slice: 0, 1 %}
+      {% if first_ch == '/' %}
+        {% assign og_image_url = "https://www.qikunip.com" | append: raw_og_img %}
+      {% else %}
+        {% assign og_image_url = "https://www.qikunip.com/" | append: raw_og_img %}
+      {% endif %}
+    {% else %}
+      {% assign og_image_url = "https://www.qikunip.com/" | append: raw_og_img %}
+    {% endif %}
+    <meta property="og:image" content="{{ og_image_url }}">
     <meta name="twitter:card" content="summary_large_image">
     <title>{% if page.title %}{{ page.title }} - 启坤知识产权{% else %}启坤知识产权{% endif %}</title>
     <link rel="icon" href="/images/favicon.png">
