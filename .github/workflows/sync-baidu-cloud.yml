@@ -29,8 +29,7 @@ jobs:
 
       - name: Install Jekyll (pinned to GitHub Pages 3.9.x line) & plugins
         run: |
-          gem install --no-document jekyll -v '~> 3.9.5'
-          gem install --no-document jekyll-feed -v '~> 0.17' jekyll-sitemap -v '~> 1.4' minima -v '~> 2.5' webrick
+          gem install --no-document 'jekyll:~>3.9.5' 'jekyll-feed:~>0.17' 'jekyll-sitemap:~>1.4' 'minima:~>2.5' webrick
 
       - name: Build static site (_site)
         run: |
