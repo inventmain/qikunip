@@ -1,0 +1,558 @@
+/* ==========================================================================
+   QiKun IP (启坤知识产权) — Unified Editorial & Law-Firm Design System
+   Applied as SSOT across all 26 ZH/EN pages & Jekyll _layouts/_posts
+   Palette: Deep Navy (#0E1B2E) · Prussian Ink (#1B3B6F) · Warm Paper (#F7F6F2)
+            Pure Sheet (#FFFFFF) · Restrained Credential Gold (#9A7B2C)
+   ========================================================================== */
+
+:root {
+    --qk-navy: #0E1B2E;
+    --qk-navy-deep: #0A1423;
+    --qk-prussian: #1B3B6F;
+    --qk-prussian-deep: #132B52;
+    --qk-prussian-wash: #EEF3FA;
+    --qk-prussian-edge: #C3D4EC;
+    --qk-gold: #9A7B2C;
+    --qk-gold-on-dark: #D6B86E;
+    --qk-gold-wash: #FAF5E8;
+    --qk-gold-edge: #E5D6AE;
+    --qk-paper: #F7F6F2;
+    --qk-surface: #FFFFFF;
+    --qk-hairline: #E3E0D8;
+    --qk-hairline-strong: #CCC7BC;
+    --qk-ink: #171A1F;
+    --qk-slate: #4B5260;
+    --qk-muted: #676F7E;
+
+    /* Override legacy inline variables globally */
+    --primary-color: #1B3B6F;
+    --secondary-color: #9A7B2C;
+    --cta-color: #1B3B6F;
+    --dark-color: #0E1B2E;
+    --light-color: #FFFFFF;
+    --gray-color: #F7F6F2;
+    --border-color: #E3E0D8;
+    --text-color: #171A1F;
+    --header-bg: #0E1B2E;
+    --footer-bg: #0A1423;
+}
+
+/* 1. Typography & CJK Discipline */
+body {
+    font-family: "PingFang SC", "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    color: var(--qk-ink) !important;
+    background-color: var(--qk-paper) !important;
+    line-height: 1.65;
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    color: var(--qk-ink);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-weight: 700;
+}
+
+/* 2. Unified Single-Line Authoritative Navbar (Fixes faq.html & en/credentials.html wrapping) */
+.navbar {
+    background: var(--qk-navy) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 0 !important;
+    box-shadow: none !important;
+}
+
+.navbar .container {
+    max-width: 1200px !important;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.logo-area img {
+    max-height: 36px !important;
+    margin-right: 12px !important;
+}
+
+.logo-text h1 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.nav-links {
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.nav-links > li {
+    margin-left: 20px !important;
+    flex-shrink: 0;
+}
+
+.nav-links > li:first-child {
+    margin-left: 0 !important;
+}
+
+.nav-links a,
+.nav-links .dropdown-toggle {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: rgba(255, 255, 255, 0.84) !important;
+    padding: 8px 0 !important;
+    white-space: nowrap;
+    transition: color 0.14s ease !important;
+}
+
+.nav-links > li > a:hover,
+.nav-links > li.active > a,
+.nav-links > li > a.active,
+.dropdown:hover .dropdown-toggle {
+    color: #FFFFFF !important;
+}
+
+.dropdown-menu {
+    background: var(--qk-navy) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px !important;
+    padding: 6px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+.dropdown-menu a {
+    padding: 8px 14px !important;
+    border-radius: 4px;
+    font-size: 13.5px !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.dropdown-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
+
+header.navbar .nav-links > li > a.nav-contact-btn,
+header.navbar .nav-links a.nav-contact-btn,
+.navbar a.nav-contact-btn,
+.nav-links a.nav-contact-btn,
+.nav-contact-btn {
+    padding: 8px 18px !important;
+    margin-left: 10px !important;
+    border-radius: 6px !important;
+    background: #FFFFFF !important;
+    color: #0E1B2E !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+header.navbar .nav-links > li > a.nav-contact-btn:hover,
+header.navbar .nav-links a.nav-contact-btn:hover,
+.navbar a.nav-contact-btn:hover,
+.nav-links a.nav-contact-btn:hover,
+.nav-contact-btn:hover {
+    background: #EEF3FA !important;
+    color: #132B52 !important;
+}
+
+.lang-switch-item {
+    margin-left: 8px !important;
+}
+
+.lang-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 6px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    padding: 5px 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #FFFFFF !important;
+    transform: none !important;
+}
+
+/* 3. Buttons & CTAs (Quiet Solid Precision, Zero Coral/Glow) */
+.btn-main,
+.hub-card .hub-link,
+.latest-insights-link.primary {
+    background: var(--qk-prussian) !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: background-color 0.14s ease !important;
+}
+
+.btn-main:hover,
+.hub-card .hub-link:hover,
+.latest-insights-link.primary:hover {
+    background: var(--qk-prussian-deep) !important;
+    transform: none !important;
+}
+
+.latest-insights-link.secondary {
+    background: var(--qk-surface) !important;
+    color: var(--qk-ink) !important;
+    border: 1px solid var(--qk-hairline-strong) !important;
+    border-radius: 6px !important;
+}
+
+.latest-insights-link.secondary:hover {
+    background: var(--qk-prussian-wash) !important;
+    border-color: var(--qk-prussian-edge) !important;
+    color: var(--qk-prussian) !important;
+}
+
+/* 4. Hero Section & Value Cards */
+.section-bg::before {
+    background: linear-gradient(180deg, rgba(10, 20, 35, 0.78) 0%, rgba(14, 27, 46, 0.88) 100%) !important;
+}
+
+.hero {
+    padding: 76px 0 88px 0 !important;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 3.4vw, 2.85rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    line-height: 1.24 !important;
+    color: #FFFFFF !important;
+}
+
+.qk-hero-accent {
+    color: #E4C97E;
+    text-decoration: underline;
+    text-decoration-color: rgba(228, 201, 126, 0.42);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+.hero .subtitle {
+    color: rgba(236, 238, 242, 0.82) !important;
+    font-weight: 400 !important;
+    font-size: 1.12rem !important;
+}
+
+.qk-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: var(--qk-navy);
+    padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #FFFFFF;
+    transition: background-color 0.14s ease, color 0.14s ease;
+    cursor: pointer;
+}
+
+.qk-hero-cta:hover {
+    background: #EEF3FA;
+    color: var(--qk-prussian-deep);
+}
+
+.qk-hero-cta-note {
+    font-size: 13px;
+    color: rgba(236, 238, 242, 0.72);
+    margin-top: 10px;
+}
+
+a.hero-card {
+    background: var(--qk-surface) !important;
+    border: 1px solid var(--qk-hairline) !important;
+    border-top: 1px solid var(--qk-hairline) !important;
+    border-radius: 8px !important;
+    padding: 32px !important;
+    box-shadow: 0 8px 24px rgba(10, 20, 35, 0.18) !important;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+a.hero-card:hover {
+    transform: none !important;
+    border-color: var(--qk-prussian-edge) !important;
+    box-shadow: 0 12px 30px rgba(10, 20, 35, 0.24) !important;
+}
+
+.qk-card-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--qk-prussian-wash);
+    color: var(--qk-prussian);
+    border: 1px solid var(--qk-prussian-edge);
+}
+
+.qk-card-tag--gold {
+    background: var(--qk-gold-wash);
+    color: var(--qk-gold);
+    border-color: var(--qk-gold-edge);
+}
+
+/* 5. Trust Section & Logo Wall (Smooth Edge Fade, No Hard Clipping) */
+.trust-section {
+    background: var(--qk-paper) !important;
+    border-bottom: 1px solid var(--qk-hairline) !important;
+}
+
+a.trust-link {
+    color: var(--qk-prussian) !important;
+    font-weight: 600 !important;
+}
+
+a.trust-link:hover {
+    color: var(--qk-prussian-deep) !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.logo-wall-section {
+    background: var(--qk-surface) !important;
+    border-bottom: 1px solid var(--qk-hairline);
+}
+
+.logo-wall-section h3 {
+    font-style: normal !important;
+    color: var(--qk-muted) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em;
+}
+
+.logo-wall {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.logo-slider img {
+    height: 54px !important;
+    filter: grayscale(60%) !important;
+    opacity: 0.78 !important;
+    transition: opacity 0.16s ease, filter 0.16s ease !important;
+}
+
+.logo-slider img:hover {
+    filter: grayscale(0%) !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* 6. Partner, Case, Insight & Subpage Cards (Zero Left/Top Colored Stripes, Zero Bounce) */
+.team-section,
+.latest-insights-section,
+.faq-hub-section {
+    background: var(--qk-paper) !important;
+    border-top: 1px solid var(--qk-hairline);
+}
+
+.case-studies {
+    background: var(--qk-surface) !important;
+    border-top: 1px solid var(--qk-hairline);
+}
+
+.partner-card,
+.partner-card-simple,
+.case-card,
+.insight-preview-card,
+.post-card,
+.hub-card,
+.evidence-card,
+.guide-box {
+    background: var(--qk-surface) !important;
+    border: 1px solid var(--qk-hairline) !important;
+    border-left: 1px solid var(--qk-hairline) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 1px 2px rgba(14, 27, 46, 0.04) !important;
+    transition: border-color 0.14s ease !important;
+}
+
+.partner-card-simple {
+    text-align: left !important;
+}
+
+.insight-preview-card:hover,
+.post-card:hover,
+.hub-card:hover,
+.evidence-preview:hover {
+    transform: none !important;
+    border-color: var(--qk-hairline-strong) !important;
+    box-shadow: 0 4px 14px rgba(14, 27, 46, 0.07) !important;
+}
+
+.insight-preview-meta,
+.post-meta-simple,
+.stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 7. Credentials & Page Header Banners (Authoritative Navy + Restrained Gold) */
+.page-header,
+.hero-banner,
+.final-cta {
+    background: var(--qk-navy) !important;
+    color: #FFFFFF !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.page-header h1,
+.page-header h2,
+.hero-banner h1,
+.hero-banner h2,
+.final-cta h2,
+.final-cta h3,
+.section-bg > .container > h1,
+.section-bg > .container > h2 {
+    color: #FFFFFF !important;
+}
+
+.hero-card h2,
+.hero-card h3 {
+    color: var(--qk-ink) !important;
+}
+
+.page-header p,
+.hero-banner p,
+.final-cta p {
+    color: rgba(236, 238, 242, 0.82) !important;
+}
+
+.final-cta .btn-main {
+    background: #FFFFFF !important;
+    color: var(--qk-navy) !important;
+}
+
+.final-cta .btn-main:hover {
+    background: #EEF3FA !important;
+    color: var(--qk-prussian-deep) !important;
+}
+
+.hero-banner {
+    border-bottom: 2px solid var(--qk-gold) !important;
+}
+
+.hero-badge {
+    background: rgba(214, 184, 110, 0.10) !important;
+    border: 1px solid rgba(214, 184, 110, 0.35) !important;
+    color: var(--qk-gold-on-dark) !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 6px !important;
+}
+
+.stat-card:hover {
+    transform: none !important;
+    border-color: rgba(214, 184, 110, 0.45) !important;
+}
+
+.stat-value {
+    color: var(--qk-gold-on-dark) !important;
+    font-weight: 700 !important;
+}
+
+.stat-pill {
+    background: rgba(214, 184, 110, 0.14) !important;
+    color: var(--qk-gold-on-dark) !important;
+    border: 1px solid rgba(214, 184, 110, 0.32) !important;
+    border-radius: 4px !important;
+}
+
+.meta-pill.highlight {
+    background: var(--qk-gold-wash) !important;
+    border-color: var(--qk-gold-edge) !important;
+    color: #70571B !important;
+}
+
+.meta-pill.highlight strong {
+    color: #564212 !important;
+}
+
+.preview-badge {
+    background: var(--qk-navy) !important;
+    color: var(--qk-gold-on-dark) !important;
+}
+
+/* 8. Blog Article Reading Surface (_layouts/post.html) */
+.post-container {
+    max-width: 780px !important;
+    margin: 0 auto;
+    background: var(--qk-surface);
+    border: 1px solid var(--qk-hairline);
+    border-radius: 8px;
+    padding: 40px 44px;
+}
+
+.post-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--qk-ink);
+}
+
+@media (max-width: 768px) {
+    .post-container {
+        padding: 24px 20px;
+    }
+}
+
+/* 9. Floating WeChat Button & Footer */
+.floating-contact-btn button {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 20px !important;
+    box-shadow: 0 4px 12px rgba(10, 20, 35, 0.18) !important;
+}
+
+footer {
+    background-color: var(--qk-navy-deep) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.68) !important;
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* 10. Mobile Nav Safety */
+@media (max-width: 992px) {
+    .nav-links {
+        background: var(--qk-navy) !important;
+    }
+    .nav-links > li {
+        margin-left: 0 !important;
+    }
+}

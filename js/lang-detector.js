@@ -62,35 +62,15 @@
         var isChinese = browserLang.toLowerCase().indexOf('zh') === 0;
 
         if (!isChinese) {
-            // International browser -> Default to English
+            // Non-Chinese browser -> Default to English
             try { localStorage.setItem(STORAGE_KEY, 'en'); } catch (e) { }
             if (!isEnglishPage) {
                 var targetEn = getCounterpartUrl('en');
                 if (targetEn) window.location.replace(targetEn);
             }
         } else {
-            // Chinese browser -> Check GeoIP asynchronously for overseas users
-            try {
-                fetch('https://api.country.is')
-                    .then(function (res) { return res.json(); })
-                    .then(function (data) {
-                        if (data && data.country && data.country !== 'CN') {
-                            // User is physically located outside China
-                            try { localStorage.setItem(STORAGE_KEY, 'en'); } catch (e) { }
-                            if (!isEnglishPage) {
-                                var target = getCounterpartUrl('en');
-                                if (target) window.location.replace(target);
-                            }
-                        } else {
-                            try { localStorage.setItem(STORAGE_KEY, 'zh'); } catch (e) { }
-                        }
-                    })
-                    .catch(function () {
-                        try { localStorage.setItem(STORAGE_KEY, 'zh'); } catch (e) { }
-                    });
-            } catch (err) {
-                try { localStorage.setItem(STORAGE_KEY, 'zh'); } catch (e) { }
-            }
+            // Chinese browser -> Stay on Chinese regardless of proxy/VPN egress IP; user can manually switch anytime
+            try { localStorage.setItem(STORAGE_KEY, 'zh'); } catch (e) { }
         }
     }
 })();
