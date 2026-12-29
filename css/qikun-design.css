@@ -547,12 +547,200 @@ footer a {
     color: rgba(255, 255, 255, 0.78) !important;
 }
 
-/* 10. Mobile Nav Safety */
+/* 10. QiKun Home — Restrained Mountain Hero (Zero PPT Widgets, Pure Red-Circle Subtraction) */
+html:has(body.qk-home),
+body.qk-home {
+    overflow-x: clip;
+}
+
+body.qk-home .navbar {
+    background: rgba(10, 18, 30, 0.94) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 13px 0 !important;
+}
+
+.qk-mountain-hero {
+    position: relative;
+    background-color: #0B1628;
+    background-image: url('../images/hero-background.jpg');
+    background-size: cover;
+    background-position: center 35%;
+    padding: 96px 0 84px 0;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.qk-mountain-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 18, 32, 0.72) 0%,
+        rgba(11, 22, 40, 0.62) 48%,
+        rgba(9, 18, 32, 0.88) 100%
+    );
+    pointer-events: none;
+}
+
+.qk-mountain-hero > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.qk-mountain-h1 {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif !important;
+    font-size: clamp(2.25rem, 3.8vw, 3.25rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.28 !important;
+    letter-spacing: 0.01em;
+    color: #FFFFFF !important;
+    margin: 0 auto 18px auto !important;
+}
+
+.qk-mountain-gold {
+    color: #E6C875;
+}
+
+.qk-mountain-sub {
+    font-size: 0.98rem;
+    color: rgba(241, 245, 249, 0.86);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    margin: 0 auto 34px auto;
+    line-height: 1.65;
+}
+
+.qk-mobile-br {
+    display: none;
+}
+
+.qk-mountain-cta-wrap {
+    margin-bottom: 64px;
+}
+
+.qk-mountain-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    color: #0B1628;
+    padding: 13px 30px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.16s ease;
+    cursor: pointer;
+}
+
+.qk-mountain-cta:hover {
+    background: #EEF3FA;
+    color: #0B1628;
+}
+
+.qk-mountain-note {
+    font-size: 12px;
+    color: rgba(236, 241, 248, 0.78);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    margin: 12px 0 0 0;
+}
+
+/* Two Quiet Translucent Glass Columns Anchored on Mountain Base (No White Boxes, No Nested Cards) */
+.qk-mountain-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(9, 18, 32, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    text-align: left;
+}
+
+.qk-mp-col {
+    display: block;
+    text-decoration: none;
+    padding: 28px 34px;
+    transition: background-color 0.16s ease;
+    cursor: pointer;
+}
+
+.qk-mp-col:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.qk-mp-col:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.qk-mp-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #E6C875;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.04em;
+}
+
+.qk-mp-title {
+    font-size: 1.22rem !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin: 0 0 10px 0 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+}
+
+.qk-mp-desc {
+    font-size: 0.9rem;
+    color: rgba(226, 232, 240, 0.78);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* 11. Mobile Nav & Responsive Safety */
 @media (max-width: 992px) {
     .nav-links {
         background: var(--qk-navy) !important;
     }
     .nav-links > li {
         margin-left: 0 !important;
+    }
+    .qk-mountain-pillars {
+        grid-template-columns: 1fr;
+    }
+    .qk-mp-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+}
+
+@media (max-width: 768px) {
+    .qk-mountain-hero {
+        padding: 64px 0 56px 0;
+    }
+    .qk-mountain-h1 {
+        font-size: clamp(1.52rem, 6.2vw, 2.05rem) !important;
+        line-height: 1.36 !important;
+        margin-bottom: 14px !important;
+    }
+    .qk-mountain-sub {
+        font-size: 0.88rem;
+        margin-bottom: 26px;
+    }
+    .qk-mobile-br {
+        display: inline;
+    }
+    .qk-sub-dot {
+        display: none;
+    }
+    .qk-mountain-cta-wrap {
+        margin-bottom: 40px;
+    }
+    .qk-mp-col {
+        padding: 22px 20px;
+    }
+    .qk-mp-title {
+        font-size: 1.08rem !important;
     }
 }
