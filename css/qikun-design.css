@@ -698,6 +698,20 @@ body.qk-home .navbar {
     margin: 0;
 }
 
+/* Universal Pinned Insights Badge (Home + Insights List) */
+.insight-preview-badge.pinned,
+.post-category-badge.badge-pinned {
+    background: var(--qk-gold-wash) !important;
+    color: var(--qk-gold) !important;
+    border: 1px solid var(--qk-gold-edge) !important;
+    font-weight: 600 !important;
+}
+
+.insight-preview-card.is-pinned,
+.post-card.is-pinned {
+    border-top: 2px solid var(--qk-gold) !important;
+}
+
 /* 11. Mobile Nav & Responsive Safety */
 @media (max-width: 992px) {
     .nav-links {

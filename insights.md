@@ -258,25 +258,33 @@ title: 专业观点
             </div>
 
             <div class="blog-grid" id="insights-grid">
-                {% for post in site.posts %}
+                {% assign pinned_posts = site.posts | where_exp: "post", "post.pinned == true" %}
+                {% assign regular_posts = site.posts | where_exp: "post", "post.pinned != true" %}
+                {% assign ordered_insight_posts = pinned_posts | concat: regular_posts %}
+                {% for post in ordered_insight_posts %}
                 {% assign is_weekly = false %}
-                {% if post.category == '每周专利观察' or post.categories contains '每周专利观察' or post.title contains '每周专利观察' or post.title contains '每周专利参考' %}
+                {% if post.category == '每周专利观察' or post.categories contains '每周专利观察' %}
                   {% assign is_weekly = true %}
                 {% endif %}
-                <article class="post-card" data-category="{% if is_weekly %}weekly{% else %}insight{% endif %}">
+                <article class="post-card{% if post.pinned == true %} is-pinned{% endif %}" data-category="{% if is_weekly %}weekly{% else %}insight{% endif %}">
                     {% if post.image %}
                     <div class="post-card-image" style="background-image: url('{{ post.image | relative_url }}');"></div>
                     {% endif %}
                     <div class="post-card-content">
                         <div class="post-card-top-meta">
+                            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            {% if post.pinned == true %}
+                            <span class="post-category-badge badge-pinned">置顶</span>
+                            {% endif %}
                             {% if is_weekly %}
                             <span class="post-category-badge badge-weekly">每周专利观察</span>
                             {% else %}
                             <span class="post-category-badge badge-insight">深度观点</span>
                             {% endif %}
+                            </span>
                             <div class="post-meta">{{ post.date | date: "%Y年%m月%d日" }}</div>
                         </div>
-                        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
                         <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
                         <a href="{{ post.url | relative_url }}" class="read-more-link">阅读更多 →</a>
                     </div>

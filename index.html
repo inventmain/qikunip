@@ -322,7 +322,7 @@ layout: null
 
     </style>
     <script src="js/lang-detector.js"></script>
-    <link rel="stylesheet" href="css/qikun-design.css?v=20261229h">
+    <link rel="stylesheet" href="css/qikun-design.css?v=20261230a">
 </head>
 <body class="qk-home">
 
@@ -499,18 +499,26 @@ layout: null
                     </div>
                 </div>
                 <div class="latest-insights-grid">
-                    {% for post in site.posts limit:3 %}
+                    {% assign pinned_posts = site.posts | where_exp: "post", "post.pinned == true" %}
+                    {% assign regular_posts = site.posts | where_exp: "post", "post.pinned != true" %}
+                    {% assign ordered_home_posts = pinned_posts | concat: regular_posts %}
+                    {% for post in ordered_home_posts limit:3 %}
                     {% assign is_weekly = false %}
                     {% if post.category == '每周专利观察' or post.categories contains '每周专利观察' %}
                       {% assign is_weekly = true %}
                     {% endif %}
-                    <article class="insight-preview-card">
+                    <article class="insight-preview-card{% if post.pinned == true %} is-pinned{% endif %}">
                         <div class="insight-preview-meta">
+                            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            {% if post.pinned == true %}
+                            <span class="insight-preview-badge pinned">置顶</span>
+                            {% endif %}
                             {% if is_weekly %}
                             <span class="insight-preview-badge weekly">每周专利观察</span>
                             {% else %}
                             <span class="insight-preview-badge insight">深度观点</span>
                             {% endif %}
+                            </span>
                             <span>{{ post.date | date: "%Y-%m-%d" }}</span>
                         </div>
                         <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
